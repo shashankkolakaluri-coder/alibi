@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/plan/:id", "destination": "/plan.html" }
+  ]
+}

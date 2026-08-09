@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alibi — commit to plans without going first</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">Alibi</span>
+      <span class="brand-tag">// case file for group plans</span>
+    </a>
+
+    <h1>Nobody wants to go first.</h1>
+    <p class="lede">
+      Create a plan and share the link. Everyone's answer stays sealed until enough people
+      are in — then it opens for the whole group at once.
+    </p>
+
+    <div id="error" class="error-box"></div>
+
+    <form id="create-form" class="card">
+      <div class="field">
+        <label for="title">Plan title</label>
+        <input id="title" type="text" placeholder="Cabin trip, Friday dinner, reunion..." required maxlength="120" />
+      </div>
+
+      <div class="field">
+        <label for="description">Description <span class="muted">(optional)</span></label>
+        <textarea id="description" placeholder="Any details invitees should know" maxlength="500"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Candidate times</label>
+        <div class="stack">
+          <input class="time-option" type="text" placeholder="Option 1 — e.g. Sat Aug 9, 7pm" required maxlength="80" />
+          <input class="time-option" type="text" placeholder="Option 2 — e.g. Sun Aug 10, 1pm" required maxlength="80" />
+          <input class="time-option" type="text" placeholder="Option 3 (optional)" maxlength="80" />
+        </div>
+        <div class="hint">Give people 2–3 times to choose from.</div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="threshold">Reveal threshold</label>
+          <input id="threshold" type="number" min="1" value="3" required />
+          <div class="hint">Yes-responses needed to unseal</div>
+        </div>
+        <div class="field">
+          <label for="deadline">Response deadline</label>
+          <input id="deadline" type="datetime-local" required />
+          <div class="hint">Expires if threshold isn't hit</div>
+        </div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn-primary">Seal the Plan</button>
+    </form>
+
+    <div id="success" class="card" style="display:none;">
+      <span class="status-stamp open">Sealed</span>
+      <h2 style="margin-top:16px;">Share this link</h2>
+      <div class="copy-row">
+        <input id="share-link" type="text" readonly />
+        <button id="copy-btn" class="btn-secondary" type="button">Copy</button>
+      </div>
+      <p class="hint" style="margin-bottom:20px;">
+        Nobody's response — not even that they responded — shows until the threshold hits.
+      </p>
+      <a id="open-link" class="btn-secondary" href="#" style="width:100%;">Open Plan &rarr;</a>
+    </div>
+  </div>
+
+  <script type="module" src="/create.js"></script>
+</body>
+</html>
