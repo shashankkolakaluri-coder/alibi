@@ -26,7 +26,6 @@ function fmtDate(iso) {
 
 let currentPlan = null;
 let selectedResponse = null;
-let selectedTimes = new Set();
 
 async function load() {
   const id = planIdFromPath();
@@ -46,12 +45,13 @@ function render() {
 }
 
 function renderOpen(plan) {
+  selectedResponse = null;
   const pct = Math.min(100, Math.round((plan.yesCount / plan.threshold) * 100));
+
   content.innerHTML = `
     <div class="status-stamp open">SEALED — OPEN</div>
     <h1 style="margin-top:14px;">${esc(plan.title)}</h1>
     ${plan.description ? `<p class="lede">${esc(plan.description)}</p>` : ''}
-
     <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
     <div class="progress-label">${plan.yesCount} of ${plan.threshold} needed to unseal · ${plan.responseCount} response(s) so far</div>
     <p class="muted" style="margin-top:6px;">Nobody's answers — not even that they responded — show until the threshold hits.</p>
@@ -79,10 +79,7 @@ function renderOpen(plan) {
     </div>
     <button class="btn-primary" id="rsvp-submit" style="width:100%;">Send Answer</button>
   `;
-  content.after(formCard);
-  content.parentElement.querySelectorAll('.card:not(:first-child)').forEach((el) => {
-    if (el !== formCard) el.remove();
-  });
+  content.appendChild(formCard);
 
   const timeChoicesEl = formCard.querySelector('#time-choices');
   plan.timeOptions.forEach((t) => {
@@ -115,18 +112,14 @@ function renderOpen(plan) {
     btn.textContent = 'Sending…';
 
     try {
-      const { ok, plan: updated } = await submitRsvp({
+      const { plan: updated } = await submitRsvp({
         planId: plan.id,
         name,
         response: selectedResponse,
         timeChoices,
       });
       currentPlan = updated;
-      formCard.remove();
       render();
-      if (!ok) {
-        // plan flipped to expired/revealed between load and submit — re-render already shows correct state
-      }
     } catch (err) {
       showError(errBox, err.message);
       btn.disabled = false;
