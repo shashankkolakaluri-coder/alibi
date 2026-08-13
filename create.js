@@ -1,4 +1,4 @@
-import { createPlan } from '/api-client.js';
+import { createPlan, fetchPlan } from '/api-client.js';
 
 const form = document.getElementById('create-form');
 const errorBox = document.getElementById('error');
@@ -15,6 +15,27 @@ function defaultDeadline() {
   return d.toISOString().slice(0, 16);
 }
 deadlineInput.value = defaultDeadline();
+
+async function applyPrefill() {
+  const params = new URLSearchParams(location.search);
+  const prefillId = params.get('prefill');
+  if (!prefillId) return;
+
+  try {
+    const old = await fetchPlan(prefillId);
+    document.getElementById('title').value = old.title || '';
+    document.getElementById('description').value = old.description || '';
+    const timeInputs = document.querySelectorAll('.time-option');
+    (old.timeOptions || []).forEach((t, i) => {
+      if (timeInputs[i]) timeInputs[i].value = t;
+    });
+    document.getElementById('threshold').value = old.threshold || 3;
+    // deadline intentionally left at the default 3-days-out value, not the old expired deadline
+  } catch {
+    // stale/invalid prefill id — silently fall back to a blank form
+  }
+}
+applyPrefill();
 
 function showError(message) {
   errorBox.textContent = message;

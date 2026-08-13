@@ -159,7 +159,7 @@ function renderExpired(plan) {
     <h1 style="margin-top:14px;">${esc(plan.title)}</h1>
     ${plan.description ? `<p class="lede">${esc(plan.description)}</p>` : ''}
     <p class="muted">This plan didn't reach ${plan.threshold} yes-responses before the deadline (${fmtDate(plan.deadline)}), so it never unsealed.</p>
-    <a class="btn btn-primary" href="/" style="margin-top:20px;">Propose a New Time</a>
+    <a class="btn btn-primary" href="/?prefill=${plan.id}" style="margin-top:20px;">Propose a New Time</a>
   `;
 }
 
